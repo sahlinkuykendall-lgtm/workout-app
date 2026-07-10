@@ -54,13 +54,13 @@ body.no-motion #lava{display:none}
 #boot{position:fixed;inset:0;z-index:100;background:var(--deep);display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:22px;transition:opacity .5s}
 #boot.gone{opacity:0;pointer-events:none}
-#boot .logo{font-family:var(--disp);font-weight:800;font-size:38px;letter-spacing:.16em;
-  background:linear-gradient(90deg,var(--cyan),var(--mag));-webkit-background-clip:text;background-clip:text;
-  color:transparent;filter:drop-shadow(0 0 18px rgba(255,45,149,.55));animation:flick .9s steps(2) 1}
+#boot .logo{font-family:var(--disp);font-weight:800;font-size:36px;letter-spacing:.18em;color:#fff;
+  text-shadow:0 0 8px rgba(33,230,255,.9),0 0 26px rgba(255,45,149,.8),0 0 52px rgba(255,45,149,.45);
+  animation:flick .9s steps(2) 1}
 @keyframes flick{0%{opacity:0}20%{opacity:1}30%{opacity:.4}45%{opacity:1}60%{opacity:.6}75%{opacity:1}}
 #boot .sub{font-size:11px;letter-spacing:.4em;color:var(--mut);text-transform:uppercase}
-#boot .bar{width:180px;height:4px;border-radius:4px;background:var(--panel2);overflow:hidden}
-#boot .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--mag));
+#boot .bbar{width:180px;height:4px;border-radius:4px;background:var(--panel2);overflow:hidden;flex:none}
+#boot .bbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--mag));
   animation:bootfill .95s ease forwards}
 @keyframes bootfill{to{width:100%}}
 
@@ -104,8 +104,7 @@ body.no-motion #lava{display:none}
 /* ---------- today ---------- */
 .hello{margin:2px 2px 14px}
 .hello .hi{font-family:var(--disp);font-weight:800;font-size:24px;line-height:1.1}
-.hello .hi em{font-style:normal;background:linear-gradient(90deg,var(--cyan),var(--mag));
-  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hello .hi em{font-style:normal;color:var(--cyan);text-shadow:0 0 14px rgba(33,230,255,.5)}
 .hello .sub{color:var(--mut);font-size:13px;font-weight:600;margin-top:3px}
 .pulseRow{display:flex;gap:10px;margin-bottom:14px}
 .pill{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;
@@ -176,6 +175,9 @@ body.no-motion #lava{display:none}
 .ck.on{background:var(--green);border-color:var(--green);color:#08130c;box-shadow:0 0 16px -4px var(--green)}
 .tgt{text-align:center;font-size:11px;color:var(--mut2);font-weight:800;margin:2px 0 8px;letter-spacing:.05em}
 
+.formtg{appearance:none;background:none;border:none;color:var(--cyan);font-size:12px;font-weight:800;
+  cursor:pointer;padding:2px 0 10px;letter-spacing:.04em;font-family:var(--body)}
+.formtg.open{color:var(--mut)}
 .exactions{display:flex;gap:8px;margin-top:12px}
 .exactions button{flex:1;border:1px solid var(--line);background:var(--panel2);color:var(--text);
   border-radius:12px;padding:12px 6px;font-size:12px;font-weight:800;cursor:pointer}
@@ -211,6 +213,12 @@ body.no-motion #lava{display:none}
 /* ---------- body / log / shared ---------- */
 .bodywrap{display:grid;place-items:center;padding:4px 0}
 svg .reg{transition:fill .4s}
+svg .hotreg{animation:pulseReg 2.4s ease-in-out infinite}
+@keyframes pulseReg{0%,100%{fill-opacity:.92}50%{fill-opacity:.5}}
+body.no-motion svg .hotreg{animation:none}
+.readyline{display:flex;align-items:center;gap:8px;background:rgba(57,255,139,.07);
+  border:1px solid rgba(57,255,139,.25);border-radius:13px;padding:11px 13px;margin-bottom:14px;
+  font-size:12.5px;font-weight:800;color:var(--green)}
 .legend{display:flex;justify-content:center;gap:14px;margin-top:8px;flex-wrap:wrap}
 .legend span{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--mut);font-weight:700}
 .legend i{width:11px;height:11px;border-radius:3px}
@@ -289,7 +297,7 @@ input.tin{width:100%;background:var(--deep);border:1px solid var(--line);color:v
 <body>
 <div id="bgGrad"></div><canvas id="lava"></canvas><div id="gridFloor"></div><div id="scan"></div>
 
-<div id="boot"><div class="logo">OVERLOAD</div><div class="sub">Holo-Coach Online</div><div class="bar"><i></i></div></div>
+<div id="boot"><div class="logo">OVERLOAD</div><div class="sub">Holo-Coach Online</div><div class="bbar"><i></i></div></div>
 
 <div id="app">
   <div class="top">
@@ -331,7 +339,7 @@ input.tin{width:100%;background:var(--deep);border:1px solid var(--line);color:v
 <script>
 "use strict";
 /* ====================== POSE DATA (generated) ====================== */
-const POSES = {"curl":{"v":"side","m":"pp","f":[{"t":3,"ua":8,"fa":10},{"t":3,"ua":8,"fa":150}],"p":"db"},"ohp":{"v":"side","m":"pp","f":[{"t":0,"ua":20,"fa":160},{"t":0,"ua":176,"fa":179}],"p":"db"},"latraise":{"v":"front","m":"pp","f":[{"aA":8},{"aA":86}],"p":"db"},"pushdown":{"v":"side","m":"pp","f":[{"t":6,"ua":15,"fa":115},{"t":6,"ua":15,"fa":12}]},"ohtri":{"v":"side","m":"pp","f":[{"t":0,"ua":176,"fa":-50},{"t":0,"ua":176,"fa":179}],"p":"db"},"squat":{"v":"side","m":"pp","f":[{"t":5},{"t":38,"hy":128,"th":58,"sh":-14}]},"hinge":{"v":"side","m":"pp","f":[{"t":6,"ua":4,"fa":4},{"t":82,"hx":-6,"th":-14,"sh":-4,"ua":60,"fa":60}],"p":"bar"},"lunge":{"v":"side","m":"pp","f":[{"t":3},{"t":8,"hy":130,"th":52,"sh":-4,"th2":-48,"sh2":-95}]},"bridge":{"v":"side","m":"pp","f":[{"t":-112,"hy":138,"th":100,"sh":-22,"ua":100,"fa":100},{"t":-128,"hy":124,"th":95,"sh":-25,"ua":100,"fa":100}]},"calf":{"v":"side","m":"pp","f":[{"t":0},{"t":0,"hy":107}]},"plank":{"v":"side","m":"pp","f":[{"t":78,"hy":119,"th":-79,"sh":-79,"ua":3,"fa":95},{"t":78,"hy":121,"th":-79,"sh":-79,"ua":3,"fa":95}]},"pushup":{"v":"side","m":"pp","f":[{"t":76,"hy":117,"th":-80,"sh":-80,"ua":6,"fa":6},{"t":80,"hy":130,"th":-82,"sh":-82,"ua":-55,"fa":42}]},"pike":{"v":"side","m":"pp","f":[{"t":132,"hy":105,"th":-36,"sh":-36,"ua":22,"fa":22},{"t":138,"hy":112,"th":-40,"sh":-40,"ua":-25,"fa":58}]},"bench":{"v":"side","m":"pp","f":[{"t":-92,"hy":126,"th":42,"sh":-8,"ua":-178,"fa":-178},{"t":-92,"hy":126,"th":42,"sh":-8,"ua":40,"fa":-165}],"p":"bar","b":[64,132,150,144]},"dip":{"v":"side","m":"pp","f":[{"t":8,"hy":107,"ua":-18,"fa":-18,"th":18,"sh":-40},{"t":16,"hy":121,"ua":-88,"fa":-8,"th":18,"sh":-46}],"b":[86,116,128,150]},"row":{"v":"side","m":"pp","f":[{"t":70,"hx":-4,"th":-12,"sh":-4,"ua":50,"fa":50},{"t":70,"hx":-4,"th":-12,"sh":-4,"ua":-35,"fa":95}],"p":"bar"},"pullup":{"v":"side","m":"pp","f":[{"t":4,"hy":100,"ua":177,"fa":177,"th":-8,"sh":-40},{"t":8,"hy":76,"ua":140,"fa":-178,"th":-8,"sh":-45}],"pb":36},"legraise":{"v":"side","m":"pp","f":[{"t":4,"hy":100,"ua":177,"fa":177,"th":-6,"sh":-10},{"t":4,"hy":100,"ua":177,"fa":177,"th":88,"sh":80}],"pb":36},"crunch":{"v":"side","m":"pp","f":[{"t":-102,"hy":140,"th":95,"sh":-28,"ua":-140,"fa":-140},{"t":-70,"hy":140,"th":95,"sh":-28,"ua":-95,"fa":-95}]},"deadbug":{"v":"side","m":"sw","f":[{"t":-100,"hy":140,"th":95,"sh":95,"th2":95,"sh2":-15,"ua":-178,"fa":-178,"ua2":-95,"fa2":-95},{"t":-100,"hy":140,"th2":95,"sh2":95,"th":95,"sh":-15,"ua2":-178,"fa2":-178,"ua":-95,"fa":-95}]},"legcurl":{"v":"side","m":"pp","f":[{"t":-95,"hy":140,"th":-92,"sh":-92,"ua":-140,"fa":-140},{"t":-95,"hy":140,"th":-92,"sh":-176,"ua":-140,"fa":-140}]},"legext":{"v":"side","m":"pp","f":[{"t":-6,"hy":124,"th":82,"sh":6,"ua":15,"fa":15},{"t":-6,"hy":124,"th":82,"sh":82,"ua":15,"fa":15}],"b":[96,124,168,140]},"jack":{"v":"front","m":"pp","f":[{"aA":8,"lA":6},{"aA":168,"lA":28,"hy":109}]},"highknees":{"v":"side","m":"sw","f":[{"t":6,"th":95,"sh":25,"th2":-18,"sh2":-45,"ua":-40,"fa":40,"ua2":35,"fa2":110},{"t":6,"th2":95,"sh2":25,"th":-18,"sh":-45,"ua2":-40,"fa2":40,"ua":35,"fa":110}]},"climber":{"v":"side","m":"sw","f":[{"t":76,"hy":117,"ua":6,"fa":6,"th":60,"sh":-25,"th2":-80,"sh2":-80},{"t":76,"hy":117,"ua":6,"fa":6,"th2":60,"sh2":-25,"th":-80,"sh":-80}]},"burpee":{"v":"side","m":"loop","f":[{"t":3},{"t":38,"hy":128,"th":58,"sh":-14},{"t":76,"hy":117,"th":-80,"sh":-80,"ua":6,"fa":6},{"t":-4,"hy":105,"ua":178,"fa":178}]}};
+const POSES = {"curl":{"v":"side","m":"pp","f":[{"t":3,"ua":8,"fa":10},{"t":3,"ua":8,"fa":150}],"p":"db"},"ohp":{"v":"side","m":"pp","f":[{"t":0,"ua":20,"fa":160},{"t":0,"ua":176,"fa":179}],"p":"db"},"latraise":{"v":"front","m":"pp","f":[{"aA":8},{"aA":86}],"p":"db"},"pushdown":{"v":"side","m":"pp","f":[{"t":6,"ua":15,"fa":115},{"t":6,"ua":15,"fa":12}]},"ohtri":{"v":"side","m":"pp","f":[{"t":0,"ua":176,"fa":-50},{"t":0,"ua":176,"fa":179}],"p":"db"},"squat":{"v":"side","m":"pp","f":[{"t":5},{"t":38,"hy":128,"th":58,"sh":-14}]},"hinge":{"v":"side","m":"pp","f":[{"t":6,"ua":4,"fa":4},{"t":82,"hx":-6,"th":-14,"sh":-4,"ua":60,"fa":60}],"p":"bar"},"lunge":{"v":"side","m":"pp","f":[{"t":3},{"t":8,"hy":130,"th":52,"sh":-4,"th2":-40,"sh2":-80,"fA":0,"fA2":100}]},"bridge":{"v":"side","m":"pp","f":[{"t":-112,"hy":138,"th":100,"sh":-22,"ua":100,"fa":100},{"t":-128,"hy":124,"th":95,"sh":-25,"ua":100,"fa":100}]},"calf":{"v":"side","m":"pp","f":[{"t":0,"fA":0},{"t":0,"hy":105,"fA":52}]},"plank":{"v":"side","m":"pp","f":[{"t":78,"hy":119,"th":-79,"sh":-79,"ua":3,"fa":95,"fA":100},{"t":78,"hy":121,"th":-79,"sh":-79,"ua":3,"fa":95,"fA":100}]},"pushup":{"v":"side","m":"pp","f":[{"t":76,"hy":117,"th":-80,"sh":-80,"ua":6,"fa":6,"fA":100},{"t":80,"hy":130,"th":-82,"sh":-82,"ua":-55,"fa":42,"fA":100}]},"pike":{"v":"side","m":"pp","f":[{"t":132,"hy":105,"th":-36,"sh":-36,"ua":22,"fa":22,"fA":95},{"t":138,"hy":112,"th":-40,"sh":-40,"ua":-25,"fa":58,"fA":95}]},"bench":{"v":"side","m":"pp","f":[{"t":-92,"hy":126,"th":55,"sh":43,"ua":-178,"fa":-178},{"t":-92,"hy":126,"th":55,"sh":43,"ua":40,"fa":-165}],"p":"bar","b":[64,132,150,144]},"dip":{"v":"side","m":"pp","f":[{"t":8,"hy":107,"ua":-18,"fa":-18,"th":18,"sh":-40},{"t":16,"hy":121,"ua":-88,"fa":-8,"th":18,"sh":-46}],"b":[86,112,128,150]},"row":{"v":"side","m":"pp","f":[{"t":70,"hx":-4,"th":-12,"sh":-4,"ua":18,"fa":18},{"t":70,"hx":-4,"th":-12,"sh":-4,"ua":-35,"fa":95}],"p":"bar"},"pullup":{"v":"side","m":"pp","f":[{"t":4,"hy":100,"ua":177,"fa":177,"th":-8,"sh":-40,"fA":80},{"t":8,"hy":76,"ua":100,"fa":-135,"th":-8,"sh":-45,"fA":80}],"pb":36},"legraise":{"v":"side","m":"pp","f":[{"t":4,"hy":100,"ua":177,"fa":177,"th":-6,"sh":-10,"fA":80},{"t":4,"hy":100,"ua":177,"fa":177,"th":88,"sh":80,"fA":70}],"pb":36},"crunch":{"v":"side","m":"pp","f":[{"t":-102,"hy":140,"th":95,"sh":-28,"ua":-140,"fa":-140},{"t":-70,"hy":140,"th":95,"sh":-28,"ua":-95,"fa":-95}]},"deadbug":{"v":"side","m":"sw","f":[{"t":-100,"hy":140,"th":95,"sh":95,"th2":95,"sh2":-15,"ua":-178,"fa":-178,"ua2":-95,"fa2":-95},{"t":-100,"hy":140,"th2":95,"sh2":95,"th":95,"sh":-15,"ua2":-178,"fa2":-178,"ua":-95,"fa":-95}]},"legcurl":{"v":"side","m":"pp","f":[{"t":-95,"hy":140,"th":-92,"sh":-92,"ua":-140,"fa":-140},{"t":-95,"hy":140,"th":-92,"sh":-176,"ua":-140,"fa":-140}]},"legext":{"v":"side","m":"pp","f":[{"t":-6,"hy":124,"th":82,"sh":6,"ua":15,"fa":15},{"t":-6,"hy":124,"th":82,"sh":82,"ua":15,"fa":15}],"b":[96,124,168,140]},"jack":{"v":"front","m":"pp","f":[{"aA":8,"lA":6},{"aA":168,"lA":28,"hy":109}]},"highknees":{"v":"side","m":"sw","f":[{"t":6,"th":95,"sh":25,"th2":-18,"sh2":-45,"ua":-40,"fa":40,"ua2":35,"fa2":110},{"t":6,"th2":95,"sh2":25,"th":-18,"sh":-45,"ua2":-40,"fa2":40,"ua":35,"fa":110}]},"climber":{"v":"side","m":"sw","f":[{"t":76,"hy":117,"ua":6,"fa":6,"th":60,"sh":-25,"th2":-80,"sh2":-80,"fA":70,"fA2":100},{"t":76,"hy":117,"ua":6,"fa":6,"th2":60,"sh2":-25,"th":-80,"sh":-80,"fA":100,"fA2":70}]},"burpee":{"v":"side","m":"loop","f":[{"t":3},{"t":38,"hy":128,"th":58,"sh":-14},{"t":76,"hy":117,"th":-80,"sh":-80,"ua":6,"fa":6},{"t":-4,"hy":105,"ua":178,"fa":178}]}};
 
 /* ====================== EXERCISE DB ====================== */
 const MUSCLES=["chest","back","shoulders","biceps","triceps","quads","hamstrings","glutes","calves","core"];
@@ -494,7 +502,10 @@ function jointsSide(p){
   const [e1,w1]=arm(ua1,fa1),[e2,w2]=arm(p.ua2===undefined?ua1:p.ua2,p.fa2===undefined?fa1:p.fa2);
   const th1=p.th||0, sh1=p.sh===undefined?th1:p.sh;
   const [k1,a1]=leg(th1,sh1),[k2,a2]=leg(p.th2===undefined?th1:p.th2,p.sh2===undefined?sh1:p.sh2);
-  return {hip:[hx,hy],sh,head,e1,w1,e2,w2,k1,a1,k2,a2};
+  const fA1=p.fA||0, fA2=p.fA2===undefined?fA1:p.fA2;
+  const f1=[a1[0]+7*Math.cos(rad(fA1)),a1[1]+7*Math.sin(rad(fA1))];
+  const f2=[a2[0]+7*Math.cos(rad(fA2)),a2[1]+7*Math.sin(rad(fA2))];
+  return {hip:[hx,hy],sh,head,e1,w1,e2,w2,k1,a1,k2,a2,f1,f2};
 }
 function jointsFront(p){
   const hx=120+(p.hx||0), hy=p.hy===undefined?ASTAND:p.hy;
@@ -505,7 +516,8 @@ function jointsFront(p){
   const leg=s=>{const k=[hx+s*LIM.th*Math.sin(rad(lA)),hy+LIM.th*Math.cos(rad(lA))];
     return [k,[k[0]+s*LIM.sh*Math.sin(rad(lA)),k[1]+LIM.sh*Math.cos(rad(lA))]];};
   const [e1,w1]=arm(1),[e2,w2]=arm(-1),[k1,a1]=leg(1),[k2,a2]=leg(-1);
-  return {hip:[hx,hy],sh,head,e1,w1,e2,w2,k1,a1,k2,a2};
+  const f1=[a1[0]+4,a1[1]+3], f2=[a2[0]-4,a2[1]+3];
+  return {hip:[hx,hy],sh,head,e1,w1,e2,w2,k1,a1,k2,a2,f1,f2};
 }
 function lerpPose(a,b,t){
   const keys=new Set([...Object.keys(a),...Object.keys(b)]); const o={};
@@ -551,9 +563,9 @@ class Coach{
       ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();};
     const DIMC='rgba(70,110,150,.75)', CY=css('--cyan');
     seg(J.sh,J.e2,DIMC,4.5,0); seg(J.e2,J.w2,DIMC,4.5,0);
-    seg(J.hip,J.k2,DIMC,4.5,0); seg(J.k2,J.a2,DIMC,4.5,0);
+    seg(J.hip,J.k2,DIMC,4.5,0); seg(J.k2,J.a2,DIMC,4.5,0); seg(J.a2,J.f2,DIMC,3.5,0);
     seg(J.hip,J.sh,CY,5.5,9);
-    seg(J.hip,J.k1,CY,5.5,9); seg(J.k1,J.a1,CY,5.5,9);
+    seg(J.hip,J.k1,CY,5.5,9); seg(J.k1,J.a1,CY,5.5,9); seg(J.a1,J.f1,CY,4,9);
     seg(J.sh,J.e1,CY,5.5,9); seg(J.e1,J.w1,CY,5.5,9);
     ctx.strokeStyle=CY;ctx.lineWidth=4;ctx.shadowColor=CY;ctx.shadowBlur=10;
     ctx.beginPath();ctx.arc(J.head[0],J.head[1],LIM.headR,0,7);ctx.stroke();
@@ -726,21 +738,35 @@ function renderToday(){
       <p class="why">${fresh.map(cap).join(" & ")} ${fresh.length>1?'are':'is'} fully charged — prime time to hit ${focus.toLowerCase()}.</p>
       <div class="chips">${g.map(m=>{const r=recovery(m);
         return `<span class="chip ${r>=1?'hot':r>=.66?'warm':''}">${cap(m)} ${recoveryPct(m)}%</span>`;}).join('')}</div>
-      <div class="seg" id="segI">${Object.keys(INTENSITY).map(k=>
-        `<button data-i="${k}" class="${k===S.intensity?'on':''}">${INTENSITY[k].label}
-         <span class="lvl">${k==='light'?'recover':k==='moderate'?'build':'push it'}</span></button>`).join('')}</div>
-      <div class="pickrow"><span class="lab">Focus</span>
-        <select id="focusSel">${Object.keys(TEMPLATES).map(t=>`<option ${t===focus?'selected':''}>${t}</option>`).join('')}</select></div>
-      <button class="btn primary" id="buildBtn">Build my session</button>
+      <div style="height:16px"></div>
+      <button class="btn primary" id="startBtn">${S.active?'Resume session':'Start workout'}</button>
+      ${S.active?'':'<button class="btn ghost sm" style="margin-top:9px" id="tuneBtn">Change focus or intensity</button>'}
     </div>
-    ${S.active?`<div class="card" style="display:flex;justify-content:space-between;align-items:center">
-      <div><b style="font-size:14px">Session in progress</b><br><span class="muted small">${S.active.focus} · ${INTENSITY[S.active.intensity].label}</span></div>
-      <button class="btn ghost sm" style="width:auto;padding:11px 18px" onclick="go('train')">Resume</button></div>`:''}`;
-  document.getElementById('segI').querySelectorAll('button').forEach(b=>b.onclick=()=>{
-    S.intensity=b.dataset.i;save();renderToday();});
-  document.getElementById('buildBtn').onclick=()=>{
-    S.active=buildSession(document.getElementById('focusSel').value,S.intensity);
-    save();go('train');};
+    ${S.active?`<button class="btn ghost sm" onclick="discardSession()">Discard current session</button>`:''}`;
+  document.getElementById('startBtn').onclick=()=>{
+    if(S.active){go('train');return;}
+    S.active=buildSession(focus,S.intensity);save();go('train');};
+  const tb=document.getElementById('tuneBtn');
+  if(tb)tb.onclick=()=>openStartSheet(focus);
+}
+function openStartSheet(defFocus){
+  let pickF=defFocus, pickI=S.intensity;
+  openSheet(`<h2>Tune this session</h2>
+    <p class="sub">The coach already picked the freshest focus — override anything you like.</p>
+    <div class="field"><label class="lab">Intensity</label><div class="opts" id="ssI">
+      ${Object.keys(INTENSITY).map(k=>`<button class="opt ${k===pickI?'on':''}" data-v="${k}">${INTENSITY[k].label}<br>
+        <small style="font-size:9px;letter-spacing:.1em;opacity:.7">${k==='light'?'RECOVER':k==='moderate'?'BUILD':'PUSH IT'}</small></button>`).join('')}</div></div>
+    <div class="field"><label class="lab">Focus</label><div class="opts" id="ssF">
+      ${Object.keys(TEMPLATES).map(t=>`<button class="opt cy ${t===pickF?'on':''}" data-v="${t}">${t}</button>`).join('')}</div></div>
+    <button class="btn primary" id="ssGo">Begin ⚡</button>`);
+  const wire=(id,fn)=>{const w=document.getElementById(id);
+    w.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{
+      w.querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));
+      o.classList.add('on');fn(o.dataset.v);});};
+  wire('ssI',v=>pickI=v); wire('ssF',v=>pickF=v);
+  document.getElementById('ssGo').onclick=()=>{
+    S.intensity=pickI; S.active=buildSession(pickF,pickI);
+    save();closeSheet();go('train');};
 }
 
 /* ---------- TRAIN (guided) ---------- */
@@ -764,21 +790,20 @@ function renderTrain(){
       <div class="coach"><span class="holo">Holo-Coach · Live Demo</span><canvas id="coachCv"></canvas></div>
       <h3 class="exname">${x.n}</h3>
       <div class="tagline"><span class="mtag">${cap(x.p)}</span>${x.s.map(m=>`<span class="mtag sec">${cap(m)}</span>`).join('')}</div>
-      <p class="cue">${x.c}</p>
       <div class="tgt">TARGET · ${it.repLo}–${it.repHi} ${it.hold?'SEC':'REPS'} × ${it.sets.length} SETS · REST ${it.rest}S</div>
+      <button class="formtg" id="formTg">ⓘ Form guide</button>
+      <div id="cueWrap" hidden><p class="cue">${x.c}</p></div>
       <div id="setsHost"></div>
       <div class="exactions">
-        <button data-demo class="demo">▶ Video</button>
-        <button data-swap>⟳ Swap</button>
-        <button data-rest>⏱ Rest</button>
+        <button data-rest>⏱ Rest timer</button>
+        <button data-more>⋯ More</button>
       </div>
     </div>
     <div class="exnav">
       <button id="prevEx" ${a.idx===0?'disabled':''}>‹ Prev</button>
       <button id="nextEx" class="nx">${a.idx<a.items.length-1?'Next ›':'Finish ✦'}</button>
     </div>
-    <p class="muted small" style="text-align:center;margin-top:12px">${done}/${total} sets · exercise ${a.idx+1} of ${a.items.length}</p>
-    <button class="btn ghost sm" style="margin-top:6px" onclick="discardSession()">Discard session</button>`;
+    <p class="muted small" style="text-align:center;margin-top:12px">${done}/${total} sets · exercise ${a.idx+1} of ${a.items.length}</p>`;
   // coach
   mountCoach(document.getElementById('coachCv'),x);
   // session clock
@@ -789,9 +814,10 @@ function renderTrain(){
   // sets
   const host=document.getElementById('setsHost');
   it.sets.forEach((st,si)=>host.appendChild(setRow(it,st,si,x)));
-  el.querySelector('[data-demo]').onclick=()=>open('https://www.youtube.com/results?search_query='+encodeURIComponent(x.n+' proper form technique'),'_blank');
-  el.querySelector('[data-swap]').onclick=()=>swapExercise(a.idx);
+  const tg=document.getElementById('formTg'),cw=document.getElementById('cueWrap');
+  tg.onclick=()=>{cw.hidden=!cw.hidden;tg.classList.toggle('open',!cw.hidden);};
   el.querySelector('[data-rest]').onclick=()=>startRest(it.rest,nextHint(a));
+  el.querySelector('[data-more]').onclick=()=>openMoreSheet(x,a.idx);
   document.getElementById('prevEx').onclick=()=>{a.idx--;save();renderTrain();};
   document.getElementById('nextEx').onclick=()=>{
     if(a.idx<a.items.length-1){a.idx++;save();renderTrain();}
@@ -856,6 +882,16 @@ function checkPR(x,st){
   else if(r>0&&w*r>b.vol){msg=`⚡ NEW VOLUME PR — ${x.n} ${w}×${r}`; b.vol=w*r;}
   S.bests[x.n]=b; save();
   if(msg)prCelebrate(msg);
+}
+function openMoreSheet(x,idx){
+  openSheet(`<h2>${x.n}</h2><p class="sub">Quick actions for this exercise.</p>
+    <button class="btn ghost" style="margin-bottom:10px" id="msVid">▶ &nbsp;Watch form video</button>
+    <button class="btn ghost" style="margin-bottom:10px" id="msSwap">⟳ &nbsp;Swap exercise</button>
+    <button class="btn ghost" style="color:var(--mag2)" id="msDrop">✕ &nbsp;Discard session</button>`);
+  document.getElementById('msVid').onclick=()=>{closeSheet();
+    open('https://www.youtube.com/results?search_query='+encodeURIComponent(x.n+' proper form technique'),'_blank');};
+  document.getElementById('msSwap').onclick=()=>{closeSheet();swapExercise(idx);};
+  document.getElementById('msDrop').onclick=()=>{closeSheet();discardSession();};
 }
 function swapExercise(idx){
   const a=S.active,it=a.items[idx],cur=EX[it.exId],tpl=TEMPLATES[a.focus];
@@ -949,17 +985,26 @@ const REGIONS=[
 ];
 function bodySVG(){
   const polys=REGIONS.map(r=>{
-    const c=recoColor(recovery(r.g));
-    return `<polygon class="reg" points="${r.pts}" fill="${c}" fill-opacity="0.9" stroke="#0a0612" stroke-width="1" filter="url(#gl)"/>`;
+    const rec=recovery(r.g), c=recoColor(rec);
+    const pulse=rec>=1?' class="reg hotreg"':' class="reg"';
+    return `<polygon${pulse} points="${r.pts}" fill="${c}" fill-opacity="0.9" stroke="#0a0612" stroke-width="1" filter="url(#gl)"/>`;
   }).join("");
   return `<svg viewBox="0 0 320 290" width="320" style="max-width:100%">
-    <defs><filter id="gl" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="1.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter></defs>
-    <circle cx="90" cy="30" r="15" fill="#241640" stroke="#3a2860"/>
-    <circle cx="230" cy="30" r="15" fill="#241640" stroke="#3a2860"/>
-    <text x="90" y="282" text-anchor="middle" fill="#5C6480" font-size="10" font-family="Sora,sans-serif" letter-spacing="3">FRONT</text>
-    <text x="230" y="282" text-anchor="middle" fill="#5C6480" font-size="10" font-family="Sora,sans-serif" letter-spacing="3">BACK</text>
+    <defs>
+      <filter id="gl" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="1.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <radialGradient id="aur" cx="50%" cy="45%" r="60%">
+        <stop offset="0%" stop-color="#8A6CFF" stop-opacity=".22"/>
+        <stop offset="55%" stop-color="#FF2D95" stop-opacity=".07"/>
+        <stop offset="100%" stop-color="#FF2D95" stop-opacity="0"/></radialGradient>
+    </defs>
+    <ellipse cx="90" cy="148" rx="62" ry="138" fill="url(#aur)"/>
+    <ellipse cx="230" cy="148" rx="62" ry="138" fill="url(#aur)"/>
+    <line x1="160" y1="24" x2="160" y2="266" stroke="#262D40" stroke-width="1" stroke-dasharray="2 5"/>
+    <circle cx="90" cy="30" r="15" fill="#241640" stroke="#4a3a80" stroke-width="1.5"/>
+    <circle cx="230" cy="30" r="15" fill="#241640" stroke="#4a3a80" stroke-width="1.5"/>
+    <text x="90" y="284" text-anchor="middle" fill="#5C6480" font-size="10" font-family="Sora,sans-serif" letter-spacing="3">FRONT</text>
+    <text x="230" y="284" text-anchor="middle" fill="#5C6480" font-size="10" font-family="Sora,sans-serif" letter-spacing="3">BACK</text>
     ${polys}</svg>`;
 }
 function renderBody(){
@@ -969,8 +1014,10 @@ function renderBody(){
     return `<div class="musrow"><span class="nm">${cap(m)}<small class="muted" style="font-size:10.5px;font-weight:600">${last?timeAgo(last):'never trained'}</small></span>
       <div class="bar"><i style="width:${pct}%;background:${c}"></i></div>
       <span class="pct">${pct}%</span></div>`;}).join('');
+  const charged=MUSCLES.filter(m=>recovery(m)>=1);
   el.innerHTML=`
     <p class="eyebrow">Recovery radar</p>
+    ${charged.length?`<div class="readyline">⚡ Charged & ready: ${charged.map(cap).join(', ')}</div>`:''}
     <div class="card neon"><div class="bodywrap">${bodySVG()}</div>
       <div class="legend">
         <span><i style="background:var(--green)"></i>Charged</span>
